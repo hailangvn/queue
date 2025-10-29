@@ -473,7 +473,10 @@ class QueueJobRunner:
 
     def get_db_names(self):
         if config["db_name"]:
-            db_names = config["db_name"].split(",")
+            if isinstance(config["db_name"], list):
+                db_names = config["db_name"]
+            else:
+                db_names = config["db_name"].split(",")
         else:
             db_names = odoo.service.db.list_dbs(True)
         return db_names
